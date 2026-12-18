@@ -133,7 +133,7 @@ const Inventory = {
       <div class="view-head">
         <div>
           <h2>Inventory</h2>
-          <div class="sub">${items.length} SKUs · ${lowCount} low stock · stock value ${Suite.money(totalValue)}</div>
+          <div class="sub">${items.length} Items · ${lowCount} low stock · stock value ${Suite.money(totalValue)}</div>
         </div>
         <div class="head-actions">
           <button class="btn ghost" id="invExport">Export CSV</button>
@@ -149,7 +149,7 @@ const Inventory = {
       <div class="table-wrap">
         <table>
           <thead><tr>
-            <th>SKU</th><th>Name</th><th>Category</th>
+            <th>Items</th><th>Name</th><th>Category</th>
             <th class="num">Qty</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Value</th>
             <th>Status</th><th></th>
           </tr></thead>
@@ -158,7 +158,7 @@ const Inventory = {
               items.map(i => {
                 const status = i.qty === 0 ? ['Out', 'red'] : i.qty <= i.reorder ? ['Low', 'amber'] : ['In stock', 'green'];
                 return `<tr>
-                  <td><strong>${Suite.esc(i.sku)}</strong></td>
+                  <td><strong>${Suite.esc(i.items)}</strong></td>
                   <td>${Suite.esc(i.name)}</td>
                   <td>${Suite.esc(i.category || '—')}</td>
                   <td class="num">${i.qty}</td>
@@ -253,7 +253,7 @@ const Inventory = {
   },
 
   exportCSV() {
-    const rows = [['SKU', 'Name', 'Category', 'Qty', 'Cost', 'Price', 'Reorder', 'StockValue']];
+    const rows = [['Item', 'Name', 'Category', 'Qty', 'Cost', 'Price', 'Reorder', 'StockValue']];
     Suite.store.inventory.forEach(i =>
       rows.push([i.sku, i.name, i.category, i.qty, i.cost, i.price, i.reorder, (i.qty * i.cost).toFixed(2)]));
     const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
