@@ -141,7 +141,7 @@ const Inventory = {
         </div>
       </div>
       <div class="cards">
-        <div class="card"><div class="k">Total SKUs</div><div class="v">${items.length}</div></div>
+        <div class="card"><div class="k">Total Items</div><div class="v">${items.length}</div></div>
         <div class="card"><div class="k">Stock Value</div><div class="v">${Suite.money(totalValue)}</div></div>
         <div class="card"><div class="k">Low / Out of Stock</div><div class="v ${lowCount ? 'bad' : 'good'}">${lowCount}</div></div>
         <div class="card"><div class="k">Units on Hand</div><div class="v">${items.reduce((s, i) => s + i.qty, 0)}</div></div>
