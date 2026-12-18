@@ -24,7 +24,7 @@ const Dashboard = {
 
       <div class="cards">
         <div class="card"><div class="k">Stock Value</div><div class="v">${Suite.money(stockValue)}</div>
-          <div class="d">${items.length} SKUs, ${lowItems.length} low</div></div>
+          <div class="d">${items.length} total items, ${lowItems.length} low</div></div>
         <div class="card"><div class="k">Outstanding Invoices</div><div class="v ${outstanding ? 'bad' : ''}">${Suite.money(outstanding)}</div>
           <div class="d">${invs.filter(i => !i.paid).length} open, ${overdue.length} overdue</div></div>
         <div class="card"><div class="k">Portfolio Value</div><div class="v">${Suite.money(port.value)}</div>
