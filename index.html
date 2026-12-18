@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Business Suite</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">💼 <span>BizSuite</span></div>
+      <nav class="nav" id="nav">
+        <button class="nav-btn active" data-view="dashboard" type="button">📊 <span>Dashboard</span></button>
+        <button class="nav-btn" data-view="inventory" type="button">📦 <span>Inventory</span></button>
+        <button class="nav-btn" data-view="invoices" type="button">🧾 <span>Invoices</span></button>
+        <button class="nav-btn" data-view="investments" type="button">📈 <span>Investments</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="foot-line" id="footSaved">All data saved locally</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="view" id="view-dashboard"></section>
+      <section class="view hidden" id="view-inventory"></section>
+      <section class="view hidden" id="view-invoices"></section>
+      <section class="view hidden" id="view-investments"></section>
+    </main>
+  </div>
+
+  <div id="printArea"></div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button class="icon-btn" id="modalClose" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="data.js"></script>
+  <script src="inventory.js"></script>
+  <script src="invoices.js"></script>
+  <script src="investments.js"></script>
+  <script src="dashboard.js"></script>
+  <script>Suite.boot();</script>
+</body>
+</html>
